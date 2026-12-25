@@ -63,11 +63,17 @@ private fun findT9Matches(
         return emptyList()
     }
 
-    return contacts.filter { contact ->
-        contact.name.split(Regex("\\s+")).any { word ->
-            t9Code(word).contains(query)
+    return contacts
+        .filter { contact ->
+            contact.name.split(Regex("\\s+")).any { word ->
+                t9Code(word).contains(query)
+            }
         }
-    }
+        .sortedBy { contact ->
+            if (contact.name.split(Regex("\\s+")).any { word ->
+                    t9Code(word).startsWith(query)
+                }) 0 else 1
+        }
 }
 
 private fun readPhoneContacts(context: Context): List<PhoneContact> {
