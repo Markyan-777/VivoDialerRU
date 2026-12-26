@@ -239,7 +239,7 @@ fun DialerScreen() {
                                     .fillMaxWidth()
                                     .heightIn(max = 145.dp)
                             ) {
-                                items(t9Matches.take(8)) { contact ->
+                                items(t9Matches) { contact ->
                                     Column(
                                         Modifier
                                             .fillMaxWidth()
